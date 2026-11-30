@@ -1,0 +1,9 @@
+html, body { margin: 0; padding: 0; background: #071018; }
+#wrap { width: 1280px; margin: 0 auto; }
+#game { display: block; width: 1280px; height: 480px; background: #0e3a4a; }
+#help {
+  font: 13px/1.5 Georgia, 'Times New Roman', serif;
+  color: #cfe0e8; background: #0c1622;
+  padding: 10px 14px; border-top: 1px solid #2c3e55;
+}
+#help strong { color: #ffd977; }
