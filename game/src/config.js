@@ -38,10 +38,10 @@ export const REFITS = [
   { id: 'oak', name: 'OAK HULL', price: 410, desc: '+40 MAX HULL', sub: 'IRON-BOUND PLANKS' },
   { id: 'magazine', name: 'POWDER MAGAZINE', price: 300, desc: '+12 POWDER, NO MISFIRES', sub: 'COPPER-LINED, DRY AS BONE' },
   { id: 'nest', name: "CROW'S NEST", price: 150, desc: 'SPOT SHIPS 30 PERCENT FARTHER', sub: 'A LOOKOUT ALOFT' },
-  { id: 'compass', name: 'BRASS COMPASS', price: 120, desc: 'WIND SHOWN TRUE, +5 PERCENT TURN', sub: 'NEVER LIES, NEVER RUSTS' },
+  { id: 'compass', name: 'BRASS COMPASS', price: 120, desc: 'WIND SHOWN TRUE, +5 PERCENT TURN', sub: 'NEVER LIES' },
   { id: 'surgeon', name: "SURGEON'S KIT", price: 210, desc: 'CREW HEALS 2 PER MINUTE', sub: 'SAW, NEEDLE, RUM' },
   { id: 'nets', name: 'CARGO NETS', price: 140, desc: '+8 TONS CARGO ROOM', sub: 'LASH IT DOWN TIGHT' },
-  { id: 'charms', name: 'TIDE CHARMS', price: 230, desc: 'TIDE SURGE COOLDOWN -20 PERCENT', sub: "MARA'S OWN BLESSING" },
+  { id: 'charms', name: 'TIDE CHARMS', price: 230, desc: 'TIDE SURGE COOLDOWN -20 PERCENT', sub: "MARA'S BLESSING" },
 ];
 
 export const COMMISSIONS = [

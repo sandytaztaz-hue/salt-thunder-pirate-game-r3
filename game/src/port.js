@@ -20,6 +20,14 @@ function bar(ctx, x, y, w, h, frac, color) {
   ctx.fillStyle = color; roundRect(ctx, x, y, Math.max(3, w * frac), h, 3); ctx.fill();
 }
 
+function fitText(ctx, text, maxW) {
+  // Shorten with an ellipsis so no line ever clips at a panel edge.
+  if (ctx.measureText(text).width <= maxW) return text;
+  let t = text;
+  while (t.length > 4 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+
 export function drawPort(ctx, s) {
   const W = 1280, H = 480;
   // Deep navy backdrop with a warm harbour glow at the horizon.
@@ -55,7 +63,7 @@ export function drawPort(ctx, s) {
     ctx.fillStyle = '#a03028'; ctx.textAlign = 'right';
     ctx.fillText(owned ? 'FITTED' : `${r.price} GOLD`, 236, y); ctx.textAlign = 'left';
     ctx.fillStyle = '#5a4020'; ctx.font = '9px Georgia, serif';
-    ctx.fillText(r.desc + ' — ' + r.sub, 20, y + 11);
+    ctx.fillText(fitText(ctx, r.desc + ' — ' + r.sub, 268), 20, y + 11);
     ctx.fillStyle = owned ? '#7a8a3a' : '#c98a2a';
     roundRect(ctx, 244, y - 9, 48, 14, 3); ctx.fill();
     ctx.fillStyle = '#fff6dd'; ctx.font = 'bold 9px Georgia, serif'; ctx.textAlign = 'center';
@@ -104,18 +112,20 @@ export function drawPort(ctx, s) {
   const classes = SHIP_CLASSES;
   classes.forEach((c, i) => {
     const col = i % 3, row = Math.floor(i / 3);
-    const cx = 800 + col * 162, cy = 108 + row * 78;
+    // Rows spaced so the lower row's sails can never cover the upper row's
+    // stat line: ship top (cy-9) stays clear of the stat baseline above.
+    const cx = 800 + col * 162, cy = row === 0 ? 102 : 192;
     drawShip(ctx, {
-      x: cx + 78, y: cy + 34, scale: 0.42,
+      x: cx + 78, y: cy + 28, scale: 0.36,
       sail: c.name === 'SLOOP' ? '#e8dcc0' : c.name === 'GALLEON' ? '#c9b8e8' : '#bcd4e8',
       sailDark: '#8a9aa8', heel: 0.04, showName: false,
     });
     ctx.fillStyle = '#3a2410'; ctx.font = 'bold 10px Georgia, serif'; ctx.textAlign = 'center';
-    ctx.fillText(c.name, cx + 78, cy + 52);
+    ctx.fillText(c.name, cx + 78, cy + 48);
     ctx.fillStyle = c.name === 'SLOOP' ? '#2c7a2c' : '#a03028';
-    ctx.fillText(c.note, cx + 78, cy + 64);
+    ctx.fillText(c.note, cx + 78, cy + 60);
     ctx.fillStyle = '#5a4020'; ctx.font = '9px Georgia, serif';
-    ctx.fillText(`${c.speed} KN · ${c.guns} GUNS · ${c.tons} T`, cx + 78, cy + 76);
+    ctx.fillText(`${c.speed} KN · ${c.guns} GUNS · ${c.tons} T`, cx + 78, cy + 72);
     ctx.textAlign = 'left';
   });
   // Refits grid.

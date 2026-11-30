@@ -122,8 +122,8 @@ export function drawScene(ctx, s, t) {
   drawSky(ctx, s, storm);
   drawSeaBase(ctx, W, H, SEA_TOP, storm
     ? { top: '#1a3a44', mid: '#0c2430', deep: '#050f18' }
-    : { top: '#2a6a72', mid: '#0e3a4a', deep: '#071e2c' });
-  drawGlitter(ctx, s.seed, storm ? 300 : 560, SEA_TOP + 4, H - 20, storm ? 30 : 90);
+    : { top: '#2a6a72', mid: '#0e3a4a', deep: '#071e2c' }, storm ? 300 : 560);
+  drawGlitter(ctx, s.seed, storm ? 300 : 560, SEA_TOP + 4, H - 20, storm ? 40 : 150);
 
   // Hazards and landmarks (never overlapping a ship).
   drawWhirlpool(ctx, s.whirlpool.x, s.whirlpool.y, s.whirlpool.r, t);

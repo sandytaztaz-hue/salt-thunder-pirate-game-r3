@@ -2,21 +2,43 @@
 import { mulberry32 } from './rng.js';
 import { roundRect } from './ships.js';
 
-export function drawSeaBase(ctx, W, H, seaTop, palette) {
+export function drawSeaBase(ctx, W, H, seaTop, palette, sunX = 560) {
   const g = ctx.createLinearGradient(0, seaTop, 0, H);
   g.addColorStop(0, palette.top);
   g.addColorStop(0.5, palette.mid);
   g.addColorStop(1, palette.deep);
   ctx.fillStyle = g;
   ctx.fillRect(0, seaTop, W, H - seaTop);
-  // Long swell bands: lighter crests, dark troughs.
+  // The sun's path on the water: a warm column of light under the low sun,
+  // wide at the horizon and narrowing toward the viewer.
+  const path = ctx.createLinearGradient(sunX - 170, 0, sunX + 170, 0);
+  path.addColorStop(0, 'rgba(255,190,100,0)');
+  path.addColorStop(0.5, 'rgba(255,190,100,0.20)');
+  path.addColorStop(1, 'rgba(255,190,100,0)');
+  ctx.fillStyle = path;
+  ctx.beginPath();
+  ctx.moveTo(sunX - 150, seaTop); ctx.lineTo(sunX + 150, seaTop);
+  ctx.lineTo(sunX + 70, H); ctx.lineTo(sunX - 70, H);
+  ctx.closePath(); ctx.fill();
+  // Long swell bands: bright sunlit crests, dark troughs — real depth.
   for (let i = 0; i < 9; i++) {
     const y = seaTop + 14 + i * 40;
-    ctx.strokeStyle = i % 2 ? 'rgba(140,200,210,0.16)' : 'rgba(8,30,44,0.20)';
-    ctx.lineWidth = i % 2 ? 2 : 5;
+    if (i % 2) {
+      ctx.strokeStyle = 'rgba(190,235,240,0.34)'; ctx.lineWidth = 2.4;
+    } else {
+      ctx.strokeStyle = 'rgba(4,18,30,0.42)'; ctx.lineWidth = 6;
+    }
     ctx.beginPath();
     for (let x = 0; x <= W; x += 32) ctx.lineTo(x, y + Math.sin((x + i * 90) * 0.012) * 3);
     ctx.stroke();
+  }
+  // Whitecaps: short bright dashes riding the crests, denser in the sun path.
+  const rng = mulberry32(11);
+  for (let i = 0; i < 46; i++) {
+    const cx = rng() * W, cy = seaTop + 10 + rng() * (H - seaTop - 20);
+    const inPath = Math.abs(cx - sunX) < 160;
+    ctx.fillStyle = `rgba(235,248,248,${(inPath ? 0.5 : 0.22) + rng() * 0.25})`;
+    ctx.fillRect(cx, cy, 6 + rng() * 16, 1.6);
   }
   // Chart grid: faint latitude lines, so the sea never reads empty.
   ctx.strokeStyle = 'rgba(180,220,225,0.07)'; ctx.lineWidth = 1;
